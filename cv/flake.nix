@@ -25,7 +25,7 @@
             src = ./.;
             nativeBuildInputs = with pkgs; [ typst hackgen-font ];
             buildPhase = ''
-              typst compile main.typ --font-path ${pkgs.hackgen-font}/share/fonts/hackgen-nf
+              typst compile main.typ --font-path ${pkgs.hackgen-font}/share/fonts/hackgen
             '';
             installPhase = ''
               mkdir -p $out
