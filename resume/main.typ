@@ -1,4 +1,4 @@
-#import "template/layout.typ": systemFontSize, inputFontSize
+#import "template/layout.typ": systemFontSize
 #import "template/personal_info.typ": personal_details_block, photo_block
 #import "template/address.typ": address_block
 #import "template/history.typ": history_section_block, education_entry_block, work_entry_block, certification_entry_block, end_marker_block
@@ -51,13 +51,13 @@
 #stack(
   history_section_block(
     mode: "学歴・職歴",
-    hegithLength: 5cm,
+    heightLength: 5cm,
     [ #linebreak() ]
   ),
   linebreak(),
   history_section_block(
     mode: "免許・資格",
-    hegithLength: 6.6cm,
+    heightLength: 6.6cm,
     grid(
       for item in certification_data {
         certification_entry_block(item)

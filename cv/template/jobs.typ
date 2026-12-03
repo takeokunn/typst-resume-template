@@ -29,17 +29,19 @@
       table.cell(fill: luma(222))[期間],
       table.cell(colspan: 2)[
         #work.period.from ～ #work.period.to (#work.period.span)
-        #linebreak()
-        #work.at("memo", default: "")
+        #if work.at("memo", default: none) not in ("", none) [
+          #linebreak()
+          #work.memo
+        ]
       ],
       table.cell(fill: luma(222))[担当業務内容],
       table.cell(colspan: 3)[
         #work.content
       ],
-      table.cell(rowspan: 1)[
+      table.cell[
         【言語・FW】
         #v(0.2em)
-        #work.lang-othor
+        #work.lang-other
         #v(1em)
         #line(stroke: 0.2pt, length: 100%)
         【ツール・環境】

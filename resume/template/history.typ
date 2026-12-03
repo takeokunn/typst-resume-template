@@ -1,6 +1,4 @@
-#import "layout.typ": inputFontSize
-
-#let education_entry_block(entry) = {
+#let history_entry_block(entry, field) = {
   block(
     width: 100%,
     inset: (top: 0.26cm, bottom: 0.26cm),
@@ -9,38 +7,16 @@
       columns: (1.5cm, 0.8cm, 1fr),
       [#align(center, entry.年)],
       [#align(center, entry.月)],
-      [#align(start + horizon, [#h(5pt)#entry.学歴])]
+      [#align(start + horizon, [#h(5pt)#entry.at(field)])]
     )
   )
 }
 
-#let work_entry_block(entry) = {
-  block(
-    width: 100%,
-    inset: (top: 0.26cm, bottom: 0.26cm),
-    stroke: (bottom: (paint: gray, thickness: 0.5pt)),
-    grid(
-      columns: (1.5cm, 0.8cm, 1fr),
-      [#align(center, entry.年)],
-      [#align(center, entry.月)],
-      [#align(start + horizon, [#h(5pt)#entry.職歴])]
-    )
-  )
-}
+#let education_entry_block(entry) = history_entry_block(entry, "学歴")
 
-#let certification_entry_block(entry) = {
-  block(
-    width: 100%,
-    inset: (top: 0.26cm, bottom: 0.26cm),
-    stroke: (bottom: (paint: gray, thickness: 0.5pt)),
-    grid(
-      columns: (1.5cm, 0.8cm, 1fr),
-      [#align(center, entry.年)],
-      [#align(center, entry.月)],
-      [#align(start + horizon, [#h(5pt)#entry.資格])]
-    )
-  )
-}
+#let work_entry_block(entry) = history_entry_block(entry, "職歴")
+
+#let certification_entry_block(entry) = history_entry_block(entry, "資格")
 
 #let end_marker_block() = {
   block(
@@ -55,7 +31,7 @@
   )
 }
 
-#let history_section_block(children, hegithLength: 12.6cm, mode:"") = {
+#let history_section_block(children, heightLength: 12.6cm, mode:"") = {
   stack(
     box(
       stroke: (
@@ -64,7 +40,7 @@
         left: 1.5pt,
         right: 1.5pt
       ),
-      height: hegithLength,
+      height: heightLength,
       width: 100%,
       [
         #box(

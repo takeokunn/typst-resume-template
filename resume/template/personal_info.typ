@@ -1,4 +1,4 @@
-#import "layout.typ": systemFontSize, nameFontSize, inputFontSize, addSpace
+#import "layout.typ": nameFontSize, inputFontSize, addSpace
 
 #let personal_details_block(profile) = {
   stack(
@@ -15,7 +15,7 @@
         #grid(
           columns: (1.5cm, 4cm, 1fr),
           [ふりがな],
-          [#align(center, profile.性読み)],
+          [#align(center, profile.姓読み)],
           [#align(start, profile.名読み)]
         )
       ]
@@ -42,7 +42,7 @@
             columns: (1.5cm, 4cm, 1fr),
             [氏 #h(0.6cm)名],
             [
-              #pad(y: 0.4cm,align(center + horizon,text(nameFontSize, profile.性)))
+              #pad(y: 0.4cm,align(center + horizon,text(nameFontSize, profile.姓)))
             ],
             [
               #pad(y: 0.4cm,align(start + horizon,text(nameFontSize, profile.名)))
@@ -67,7 +67,7 @@
           grid(
             columns: (1.5cm, 1fr),
             [生年月日],
-            pad(y: 0.2cm, [#addSpace(text(inputFontSize, [#profile.生年月日 生 #h(0.6cm) (満 #h(0.5em) #profile.満年齢 才)]))])
+            pad(y: 0.2cm, [#addSpace(text(inputFontSize, [#profile.生年月日 生 #h(0.6cm) (満 #h(0.5em) #profile.満年齢 歳)]))])
           )
         )
       ]
@@ -87,7 +87,7 @@
       height: 4cm,
       width: 3cm,
       [
-        #if (profile.写真 == ""){
+        #if (profile.写真 in ("", none)){
           align(
             center + horizon,
             [
