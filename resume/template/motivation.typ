@@ -14,6 +14,7 @@
       [
         志望の動機、特技、好きな学科、アピールポイントなど
         #linebreak()
+        #v(0.25em)
         #set text(inputFontSize)
         #data.志望動機
       ]
