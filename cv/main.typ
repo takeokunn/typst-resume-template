@@ -16,11 +16,9 @@
 #show heading.where(level: 1): it => {
   align(center, text(weight: 400, 1.8em, it.body))
 }
-#show heading.where(level: 2): it => {
-  v(1em)
-  text(weight: 700, 1.5em, it.body)
-  v(-0.5em)
-}
+#show heading.where(level: 2): it => block(sticky: true, above: 1.2em, below: 0.6em)[
+  #text(weight: 700, 1.5em, it.body)
+]
 #show heading.where(level: 3): it => {
   v(1em)
   text(weight: 500, 1.2em, it.body)

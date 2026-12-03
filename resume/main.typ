@@ -1,7 +1,7 @@
 #import "template/layout.typ": systemFontSize
 #import "template/personal_info.typ": personal_details_block, photo_block
 #import "template/address.typ": address_block
-#import "template/history.typ": history_section_block, education_entry_block, work_entry_block, certification_entry_block, end_marker_block
+#import "template/history.typ": history_section_block, education_entry_block, work_entry_block, certification_entry_block, history_section_title_row, empty_history_row, end_marker_block
 #import "template/motivation.typ": motivation_block
 #import "template/requests.typ": applicant_requests_block
 
@@ -32,16 +32,14 @@
     address_block(address_data),
     linebreak(),
     history_section_block(
-      mode: "学歴・職歴",
-      grid(
-        for item in education_data {
-          education_entry_block(item)
-        },
-        linebreak(),
-        for item in work_data {
-          work_entry_block(item)
-        },
-        end_marker_block()
+      mode: "学歴・職歴（各別にまとめて書く）",
+      stack(
+        history_section_title_row([学#h(1em)歴]),
+        ..education_data.map(education_entry_block),
+        empty_history_row(),
+        history_section_title_row([職#h(1em)歴]),
+        ..work_data.map(work_entry_block),
+        end_marker_block(),
       )
     ),
   ),
@@ -50,7 +48,7 @@
 
 #stack(
   history_section_block(
-    mode: "学歴・職歴",
+    mode: "学歴・職歴（各別にまとめて書く）",
     heightLength: 5cm,
     [ #linebreak() ]
   ),
@@ -58,11 +56,9 @@
   history_section_block(
     mode: "免許・資格",
     heightLength: 6.6cm,
-    grid(
-      for item in certification_data {
-        certification_entry_block(item)
-      },
-      end_marker_block()
+    stack(
+      ..certification_data.map(certification_entry_block),
+      end_marker_block(),
     )
   ),
   linebreak(),
